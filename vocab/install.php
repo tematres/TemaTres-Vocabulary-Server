@@ -32,7 +32,10 @@ if (!file_exists('db.tematres.php')) {
 
 require_once T3_ABSPATH . 'common/lang/'.$lang.'-utf-8.inc.php' ;
 
-if (SQLcheckInstall()==11) header("Location:index.php");
+if (SQLcheckInstall()==11) {
+    header("Location:index.php");
+    exit;
+}
 
 
 function message($mess)
