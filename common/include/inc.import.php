@@ -73,7 +73,8 @@ if ($_SESSION[$_SESSION["CFGURL"]]["ssuser_nivel"]=='1') {
                     $equ = true ;
                 }
 
-                $encoded_term =($DBCFG["DBcharset"] =="utf8") ? $terme : utf8_decode($terme);
+                // kept as UTF-8, as the forms do: abm_tema() sanitises it as UTF-8
+                $encoded_term = $terme;
 
                 if ($level == 0) {
                     $new_termino = resolveTerm_id($encoded_term);
@@ -93,7 +94,7 @@ if ($_SESSION[$_SESSION["CFGURL"]]["ssuser_nivel"]=='1') {
                             continue ;
                         }
                         //$encoded_value = ( $CFG["_CHAR_ENCODE"] == "utf-8" ) ? $value : utf8_decode($value) ;
-                        $encoded_value = utf8_decode($value);
+                        $encoded_value = $value;
                         $id_equ = abm_tema('alta', $encoded_value);
                         //$equ_relacion = do_r($id_equ,$new_termino,"4") ;
                         $to_do[] = $id_equ."|".$new_termino."|4" ;
