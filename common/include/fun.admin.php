@@ -966,7 +966,6 @@ function updateTermDate($tema_id)
 function abm_target_tema($do, $tema_id, $tvocab_id, $tgetTerm_id, $tterm_id = "0")
 {
   global $DBCFG;
-  global $DB;
 
   $userId=$_SESSION[$_SESSION["CFGURL"]]["ssuser_id"];
 
@@ -990,15 +989,14 @@ function abm_target_tema($do, $tema_id, $tvocab_id, $tgetTerm_id, $tterm_id = "0
 
       $arrayTterm["tterm_url"]=$arrayVocab["tvocab_url"].'?tema='.$tgetTerm_id;
 
-      $arrayTterm["tterm_string"]=$DB->qstr(trim((string) $dataTterm->result->term->string));
-      $arrayTterm["tterm_string"]=XSSprevent($arrayTterm["tterm_string"]);
+      $arrayTterm["tterm_string"]=sanitizeTermName($dataTterm->result->term->string);
 
 
       $sql=SQLo(
         "insert",
         "into $DBCFG[DBprefix]term2tterm (tema_id,tvocab_id,tterm_url,tterm_uri,tterm_string,cuando,uid)
-        values (?,?,?,?,$arrayTterm[tterm_string],now(),?)",
-        array($tema_id,$arrayVocab["tvocab_id"],$arrayTterm["tterm_url"],$arrayTterm["tterm_uri"],$userId)
+        values (?,?,?,?,?,now(),?)",
+        array($tema_id,$arrayVocab["tvocab_id"],$arrayTterm["tterm_url"],$arrayTterm["tterm_uri"],$arrayTterm["tterm_string"],$userId)
       );
 
       $target_relation_id=$sql["cant"];
@@ -1018,17 +1016,16 @@ function abm_target_tema($do, $tema_id, $tvocab_id, $tgetTerm_id, $tterm_id = "0
       //obtener datos externos del término
       $dataTterm=getURLdata($arrayTterm["tterm_uri"]);
 
-      $arrayTterm["tterm_string"]=$DB->qstr(trim((string) $dataTterm->result->term->string));
-      $arrayTterm["tterm_string"]=XSSprevent($arrayTterm["tterm_string"]);
+      $arrayTterm["tterm_string"]=sanitizeTermName($dataTterm->result->term->string);
 
       $sql=SQLo(
         "update",
         "$DBCFG[DBprefix]term2tterm set
-        tterm_string=$arrayTterm[tterm_string],
+        tterm_string=?,
         cuando_last=now(),
         uid=?
         where tterm_id=? and tema_id=? and tvocab_id=? limit 1",
-        array($userId,$tterm_id,$tema_id,$tvocab_id)
+        array($arrayTterm["tterm_string"],$userId,$tterm_id,$tema_id,$tvocab_id)
       );
 
       $target_relation_id=$sql["cant"];
