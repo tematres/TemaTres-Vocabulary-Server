@@ -1481,7 +1481,7 @@ function HTMLcheckTargetTerm($array)
     $dataSimpleChkUpdateTterm=dataSimpleChkUpdateTterm("tematres", $array["tterm_uri"]);
 
     if ($dataSimpleChkUpdateTterm->result->term->term_id) {
-        $tterm_string=(string) $dataSimpleChkUpdateTterm->result->term->string;
+        $tterm_string=XSSprevent((string) $dataSimpleChkUpdateTterm->result->term->string);
         $tterm_id= (int) $dataSimpleChkUpdateTterm->result->term->term_id;
         $tterm_date=$dataSimpleChkUpdateTterm->result->term->date_mod;
     }

@@ -344,7 +344,7 @@ function HTMLformSelectTerms4Wikidata($string_search,$resultados)
       
 
             //check for duplicated term
-            $SQLcheck_term=SQLbuscaExacta($item['titulo']);
+            $SQLcheck_term=SQLbuscaExacta(sanitizeTermName($item['titulo']));
             $is_duplicated=(SQLcount($SQLcheck_term)>0) ? true : false;
             $rows.= '<tr>';
 
@@ -433,7 +433,7 @@ function HTMLformSuggestedTermsFromWikidata($ARRAYtermino,$t_relation,$p_relatio
     <tbody class="searchable">';
     foreach ($resultados as $item) {
             //check for duplicated term
-            $SQLcheck_term=SQLbuscaExacta($item['label']);
+            $SQLcheck_term=SQLbuscaExacta(sanitizeTermName($item['label']));
             $is_duplicated=(SQLcount($SQLcheck_term)>0) ? true : false;
             $rows.= '<tr>';
 

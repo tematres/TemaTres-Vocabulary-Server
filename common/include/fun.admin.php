@@ -585,7 +585,7 @@ function addLocalTargetTerms($tvocab_id, $data = array())
     };
     //add equivalences
     for ($i=0; $i<sizeof($data["term_id"]); ++$i) {
-      $tterm_string = XSSprevent(trim((string) $data["tterm_string"][$i]));
+      $tterm_string = sanitizeTermName($data["tterm_string"][$i]);
       if (strlen((string) $tterm_string)>1) {
         $tterm_id=addTerm($tterm_string, $ARRAYvocabulario["vocabulario_id"], '13');
         $tterm_rel=do_r($tterm_id, $data["term_id"][$i], $data["tipo_equivalencia"][$i], "");
@@ -882,7 +882,8 @@ function addTerm($string, $tesauro_id, $estado_id = 13)
 
   global $DBCFG, $DB;
 
-  $string=$DB->qstr($string);
+  // sanitise every stored name here, at the point of insertion (sanitizeTermName() is idempotent, so callers may also apply it)
+  $string=$DB->qstr(sanitizeTermName($string));
 
   $userId=$_SESSION[$_SESSION["CFGURL"]]["ssuser_id"];
 
@@ -965,7 +966,6 @@ function updateTermDate($tema_id)
 function abm_target_tema($do, $tema_id, $tvocab_id, $tgetTerm_id, $tterm_id = "0")
 {
   global $DBCFG;
-  global $DB;
 
   $userId=$_SESSION[$_SESSION["CFGURL"]]["ssuser_id"];
 
@@ -989,15 +989,14 @@ function abm_target_tema($do, $tema_id, $tvocab_id, $tgetTerm_id, $tterm_id = "0
 
       $arrayTterm["tterm_url"]=$arrayVocab["tvocab_url"].'?tema='.$tgetTerm_id;
 
-      $arrayTterm["tterm_string"]=$DB->qstr(trim((string) $dataTterm->result->term->string));
-      $arrayTterm["tterm_string"]=XSSprevent($arrayTterm["tterm_string"]);
+      $arrayTterm["tterm_string"]=sanitizeTermName($dataTterm->result->term->string);
 
 
       $sql=SQLo(
         "insert",
         "into $DBCFG[DBprefix]term2tterm (tema_id,tvocab_id,tterm_url,tterm_uri,tterm_string,cuando,uid)
-        values (?,?,?,?,$arrayTterm[tterm_string],now(),?)",
-        array($tema_id,$arrayVocab["tvocab_id"],$arrayTterm["tterm_url"],$arrayTterm["tterm_uri"],$userId)
+        values (?,?,?,?,?,now(),?)",
+        array($tema_id,$arrayVocab["tvocab_id"],$arrayTterm["tterm_url"],$arrayTterm["tterm_uri"],$arrayTterm["tterm_string"],$userId)
       );
 
       $target_relation_id=$sql["cant"];
@@ -1017,17 +1016,16 @@ function abm_target_tema($do, $tema_id, $tvocab_id, $tgetTerm_id, $tterm_id = "0
       //obtener datos externos del término
       $dataTterm=getURLdata($arrayTterm["tterm_uri"]);
 
-      $arrayTterm["tterm_string"]=$DB->qstr(trim((string) $dataTterm->result->term->string));
-      $arrayTterm["tterm_string"]=XSSprevent($arrayTterm["tterm_string"]);
+      $arrayTterm["tterm_string"]=sanitizeTermName($dataTterm->result->term->string);
 
       $sql=SQLo(
         "update",
         "$DBCFG[DBprefix]term2tterm set
-        tterm_string=$arrayTterm[tterm_string],
+        tterm_string=?,
         cuando_last=now(),
         uid=?
         where tterm_id=? and tema_id=? and tvocab_id=? limit 1",
-        array($userId,$tterm_id,$tema_id,$tvocab_id)
+        array($arrayTterm["tterm_string"],$userId,$tterm_id,$tema_id,$tvocab_id)
       );
 
       $target_relation_id=$sql["cant"];
@@ -2095,7 +2093,7 @@ function HTMLlistaTermsTargetVocabularios($tvocab_id, $from = "0")
       */
       elseif ($dataSimpleChkUpdateTterm->result->term->date_mod > $last_term_update) {
         $iUpd=++$iUpd;
-        $ARRAYupdateTterm["$array[tterm_uri]"]["string"]=FixEncoding((string) $dataSimpleChkUpdateTterm->result->term->string);
+        $ARRAYupdateTterm["$array[tterm_uri]"]["string"]=FixEncoding(XSSprevent((string) $dataSimpleChkUpdateTterm->result->term->string));
         $ARRAYupdateTterm["$array[tterm_uri]"]["date_mod"]=$dataSimpleChkUpdateTterm->result->term->date_mod;
 
         $linkUpdateTterm["$array[tterm_uri]"].= '<ul class="warningNoImage">';
@@ -3721,7 +3719,8 @@ function REMmassiveData($array)
 //retrieve term_id (created or retrieved)
 function resolveTerm_id($string)
 {
-  $term_id = fetchTermId($string);
+  // look up the name as abm_tema() stores it
+  $term_id = fetchTermId(sanitizeTermName($string));
 
   return  ((!$term_id)) ? abm_tema('alta', $string) : $term_id;
 }
@@ -3730,7 +3729,7 @@ function resolveTerm_id($string)
 //retrieve term_id (created or retrieved) to RT
 function resolveTerm_id2RT($string, $tema_id)
 {
-  $term = fetchTermId2RT($string, $tema_id);
+  $term = fetchTermId2RT(sanitizeTermName($string), $tema_id);
 
   return  ((!$term["tema_id"])) ? abm_tema('alta', $string) : $term["tema_id"];
 }
@@ -3739,7 +3738,8 @@ function resolveTerm_id2RT($string, $tema_id)
 //retrieve term_id (created or retrieved) to UF or NT from free term
 function resolve2FreeTerms($string, $tema_id)
 {
-  $term = fetchSearchExactFreeTerms($string, $tema_id);
+  // look up the name as abm_tema() stores it
+  $term = fetchSearchExactFreeTerms(sanitizeTermName($string), $tema_id);
 
   return  ((!$term["tema_id"])) ? abm_tema('alta', $string) : $term["tema_id"];
 }
@@ -3766,7 +3766,7 @@ function do_target_temaXcode($tema_id, $code, $tvocab_id)
   $dataTterm=getURLdata($arrayVocab["tvocab_uri_service"].'?task=fetchCode&arg='.$code);
 
   $tterm_id=(int)$dataTterm->result->term->term_id;
-  $tterm_string=(string)$dataTterm->result->term->string;
+  $tterm_string=sanitizeTermName($dataTterm->result->term->string);
 
   if ((int)$dataTterm->result->term->term_id>0) {
     $arrayTterm["tterm_uri"]=$arrayVocab["tvocab_uri_service"].'?task=fetchTerm&arg='.$tterm_id;
@@ -4016,19 +4016,20 @@ function createTerms($arrayStrings, $isMetaTerm = 0)
   for ($i=0; $i<sizeof($arrayTerminos); ++$i) {
     //duplicate check policies
     if ($_SESSION[$_SESSION["CFGURL"]]["CFG_ALLOW_DUPLICATED"]==0) {
-      $fetchTerm=checkDuplicateTerm($arrayTerminos[$i], $isMetaTerm);
+      // compare with the name as abm_tema() stores it, so the duplicate check finds names with &
+      $fetchTerm=checkDuplicateTerm(sanitizeTermName($arrayTerminos[$i]), $isMetaTerm);
 
       if ($fetchTerm["tema_id"]) {
         $arrayDuplicateTerms[$fetchTerm["tema_id"]].=$fetchTerm["tema"];
       } else {
-        $new_termino=abm_tema('alta', XSSprevent($arrayTerminos[$i]));
+        $new_termino=abm_tema('alta', $arrayTerminos[$i]);
         $tema=$new_termino;
         if ($isMetaTerm==1) {
           setMetaTerm($tema, 1);
         }
       }
     } else {
-      $new_termino=abm_tema('alta', XSSprevent($arrayTerminos[$i]));
+      $new_termino=abm_tema('alta', $arrayTerminos[$i]);
       $tema=$new_termino;
       if ($isMetaTerm==1) {
         setMetaTerm($tema, 1);
@@ -4049,17 +4050,18 @@ function modTerm($string, $term_id)
 
   //duplicate check policies
   if ($_SESSION[$_SESSION["CFGURL"]]["CFG_ALLOW_DUPLICATED"]==0) {
-    $fetchTerm=checkDuplicateTerm($string, $arrayTerm["isMetaTerm"]);
+    // compare with the name as abm_tema() stores it
+    $fetchTerm=checkDuplicateTerm(sanitizeTermName($string), $arrayTerm["isMetaTerm"]);
     //hay término y no es el mismo que el modificado => término duplicado
     if (($fetchTerm["tema_id"]) && ($fetchTerm["tema_id"]!==$term_id)) {
       $log=false;
     } else {
-      $task=abm_tema('mod', XSSprevent($string), $term_id);
+      $task=abm_tema('mod', sanitizeTermName($string), $term_id);
       $log=true;
     }
     //duplicate are allowed
   } else {
-    $task=abm_tema('mod', XSSprevent($string), $term_id);
+    $task=abm_tema('mod', sanitizeTermName($string), $term_id);
     $log=true;
   }
 
@@ -4082,7 +4084,8 @@ function associateTerms($term_id, $arrayStrings, $t_relacion, $t_rel_rel_id = 0)
   for ($i=0; $i<sizeof($arrayTerminos); ++$i) {
     //duplicate check policies => there are disable
     if ($_SESSION[$_SESSION["CFGURL"]]["CFG_ALLOW_DUPLICATED"]==0) {
-      $fetchTerm=checkDuplicateTerm($arrayTerminos[$i]);
+      // compare with the name as abm_tema() stores it, so the duplicate check finds names with &
+      $fetchTerm=checkDuplicateTerm(sanitizeTermName($arrayTerminos[$i]));
       /* If the term is duplicated */
       if ($fetchTerm["tema_id"]) {
         /* Check if there are any direct relation between term_id and new term */

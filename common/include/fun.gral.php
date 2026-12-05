@@ -824,8 +824,17 @@ function XSSprevent($string)
     $config->set('Cache.DefinitionImpl', null);
     $purifier = new HTMLPurifier($config);
     $clean_string = $purifier->purify($string);
+    // no " in the result either
+    $clean_string = str_replace('"', '', $clean_string);
 
     return $clean_string;
+}
+
+
+// a term name as abm_tema() stores it (trimmed again, so that applying it twice gives the same name); names are UTF-8, as the pages and forms are
+function sanitizeTermName($string)
+{
+    return trim(XSSprevent(trim((string) $string)));
 }
 
 

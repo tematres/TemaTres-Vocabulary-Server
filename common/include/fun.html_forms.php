@@ -1423,8 +1423,13 @@ function HTMLformTargetVocabularySuggested($arrayTterm, $t_relation, $string_sea
         </thead>
         <tbody class="searchable">';
         foreach ($arrayTterm as $value) {
+            // the names and dates come from the target vocabulary's web service
+            $value["string"]=XSSprevent($value["string"]);
+            $value["source_string"]=XSSprevent($value["source_string"]);
+            $value["source_date"]=XSSprevent($value["source_date"]);
             //check for duplicated term
-            $SQLcheck_term=SQLbuscaExacta($value["string"]);
+            // look up the name as abm_tema() will store it
+            $SQLcheck_term=SQLbuscaExacta(sanitizeTermName($value["string"]));
             $is_duplicated=(SQLcount($SQLcheck_term)>0) ? true : false;
             $rows.= '<tr>';
 
