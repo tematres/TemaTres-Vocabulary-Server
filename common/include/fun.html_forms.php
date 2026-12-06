@@ -222,7 +222,7 @@ function HTMLformAssociateExistTerms($taskterm, $ARRAYtermino, $term_id = "0")
     <div class="d-flex flex-wrap align-items-center gap-2">
 
       <div class="input-group w-auto">
-        <input class="form-control" name="_termino_relacionado" type="search"
+        <input class="form-control" name="'.FORM_LABEL_buscarTermino.'" type="search"
                id="addExistTerm" maxlength="50"/>
         <button type="submit" class="btn btn-primary">'.LABEL_Buscar.'</button>
       </div>
