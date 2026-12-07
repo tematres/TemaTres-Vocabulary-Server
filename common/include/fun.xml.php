@@ -1297,16 +1297,12 @@ function do_meta_tag($arrayTermino = "")
 };
 //
 
-function do_topicMap($tema_id)
+/*
+* Header of an XTM topic map: the topic types for terms and thesaurus relations
+*/
+function XTMheader()
 {
-
-    global $CFG;
-
-    $time_start = time();
-    @set_time_limit(900);
-    header('content-type: text/xml');
-    $row.='<?xml version="1.0" encoding="'.$CFG["_CHAR_ENCODE"].'"?>';
-    $row.='<topicMap xmlns="http://www.topicmaps.org/xtm/1.0/" xmlns:xlink="http://www.w3.org/1999/xlink">
+    return '<topicMap xmlns="http://www.topicmaps.org/xtm/1.0/" xmlns:xlink="http://www.w3.org/1999/xlink">
 <topic id="term">
 <subjectIdentity>
 <subjectIndicatorRef
@@ -1401,6 +1397,18 @@ xlink:href="http://www.techquila.com/psi/thesaurus/#scope-note"/>
 <baseNameString>Scope Note</baseNameString>
 </baseName>
 </topic>';
+}
+
+function do_topicMap($tema_id)
+{
+
+    global $CFG;
+
+    $time_start = time();
+    @set_time_limit(900);
+    header('content-type: text/xml');
+    $row.='<?xml version="1.0" encoding="'.$CFG["_CHAR_ENCODE"].'"?>';
+    $row.=XTMheader();
 
     $rowTerminos=doTerminosXTM($tema_id);
     $rowRelaciones=doRelacionesXTM($tema_id);

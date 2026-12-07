@@ -2450,7 +2450,7 @@ function doTotalTopicMap($tipoEnvio)
 
     header('content-type: text/xml');
     outputCosas('<?xml version="1.0" encoding="'.$CFG["_CHAR_ENCODE"].'"?>');
-    outputCosas(XTMheader);
+    outputCosas(XTMheader());
     outputCosas(doTerminosXTM());
     outputCosas(doRelacionesXTM());
     outputCosas('</topicMap>');
@@ -2460,7 +2460,7 @@ function doTotalTopicMap($tipoEnvio)
     case 'file':
     header('content-type: text/xml');
     $row='<?xml version="1.0" encoding="'.$CFG["_CHAR_ENCODE"].'"?>';
-    $row.=XTMheader;
+    $row.=XTMheader();
 
     $rowTerminos=doTerminosXTM($tema_id);
     $rowRelaciones=doRelacionesXTM($tema_id);
