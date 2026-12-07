@@ -553,7 +553,7 @@ $rows.='<h3>'.HTMLlinkTerm(array("tema_id"=>$ARRAYtermino["idTema"],"tema"=>$ARR
         <div class="card">
             <div class="card-body">
                             <div class="row mb-3">
-                            <label for="tvocab_id" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL__wikiEntity).'</label>
+                            <label for="q_id" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL__wikiEntity).'</label>
                                     <div class="col-md-9">
                                             <select class="form-select" id="q_id" name="q_id">
                                             '.doSelectForm($array_qIds, $selected_q).'

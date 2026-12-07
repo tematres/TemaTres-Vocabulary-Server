@@ -341,7 +341,7 @@ function HTMLformEditTerms($taskterm, $ARRAYtermino = array())
                 $neutralLabel=LABELrelTypeSYS($ARRAYtypeRelations["t_relation"]);
             }
 
-            $rows.='<div class="row mb-3"><label for="rel_rel_id" accesskey="r">'.mb_ucfirst(LABEL_relationSubType).' <span class="small">('.LABEL_optative.')</span></label>';
+            $rows.='<div class="row mb-3"><label for="t_rel_rel_id" accesskey="r">'.mb_ucfirst(LABEL_relationSubType).' <span class="small">('.LABEL_optative.')</span></label>';
             $rows.='<select class="form-select" id="t_rel_rel_id" name="t_rel_rel_id"><option>'.mb_ucfirst(LABEL_seleccionar).'</option>';
             $rows.=doSelectForm($arraySelectTypeRelations, "");
             $rows.='</select>';
@@ -945,7 +945,7 @@ function HTMLformAdvancedTermReport($array)
             }
             $rows.='<!-- Select Basic -->
         <div class="row mb-3">
-            <label class="col-lg-4 col-form-label" for="byuser_id">'.mb_ucfirst(MENU_Usuarios).'</label>
+            <label class="col-lg-4 col-form-label" for="user_id">'.mb_ucfirst(MENU_Usuarios).'</label>
             <div class="col-lg-4">
             <select id="user_id" name="byuser_id" class="form-select">
                 <option value="">'.mb_ucfirst(LABEL_FORM_nullValue).'</option>
@@ -1022,7 +1022,7 @@ function HTMLformSimpleTermReport($array)
             <div class="card">
                 <div class="card-body">';
     $rows.='<div class="row mb-3">
-                        <label for="simpleReport" accesskey="s" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_seleccionar).'</label>';
+                        <label for="task" accesskey="s" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_seleccionar).'</label>';
     $rows.='	<div class="col-md-9"><select class="form-select" id="task" name="task">';
 
     $rows.='	<option value="">'.mb_ucfirst(LABEL_seleccionar).'</option>';
@@ -1774,7 +1774,7 @@ function HTMLformImport()
                         <div class="card">
                             <div class="card-body">';
     $rows.='            <div class="row mb-3">
-                <label for="simpleReport" class="col-md-3 col-form-label">'.mb_ucfirst(FORM_LABEL_format_import).'</label>
+                <label for="taskAdmin" class="col-md-3 col-form-label">'.mb_ucfirst(FORM_LABEL_format_import).'</label>
                     <div class="col-md-9">
                         <select class="form-select" id="taskAdmin" name="taskAdmin">
                         '.doSelectForm(array("importTab#$LABEL_importTab","importTag#$LABEL_importTag","importSkos#$LABEL_importSkos","importXML#MARC 21 XML Schema (MarcXML)"), $_POST["doAdmin"]).'
@@ -1782,7 +1782,7 @@ function HTMLformImport()
                     </div>
                 </div>';
                             $rows.='<div class="row mb-3">
-                                        <label for="reclave" class="col-md-3 col-form-label">'.mb_ucfirst(IMPORT_form_label).'</label>
+                                        <label for="file" class="col-md-3 col-form-label">'.mb_ucfirst(IMPORT_form_label).'</label>
                                                 <div class="col-md-9">
                                                     <input placeholder="'.LABEL_repass.'"
                                                                             class="form-control"
@@ -2480,7 +2480,7 @@ function HTMLformExport()
                 <div class="card">
                     <div class="card-body">';
 
-    $rows.='<div class="row mb-3"><label class="col-md-3 col-form-label" for="report_tvocab_id" accesskey="t">'.mb_ucfirst(FORM_LABEL_format_export).'</label>';
+    $rows.='<div class="row mb-3"><label class="col-md-3 col-form-label" for="dis" accesskey="t">'.mb_ucfirst(FORM_LABEL_format_export).'</label>';
     $rows.='   <div class="col-md-9">';
     $rows.='<select class="form-select" id="dis" name="dis">';
     $rows.=doSelectForm($array_export_options, $_GET["dis"]);
@@ -2655,7 +2655,7 @@ function HTMLbulkGlossTerms($params)
                 <div class="card-body">';
     $rows.='          <div class="row mb-3">';
 
-    $rows.='<label for="simpleReport" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_bulkGlossNotes).'</label>
+    $rows.='<label for="note4gloss" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_bulkGlossNotes).'</label>
 
                     <div class="col-md-9">
                         <select class="form-select" id="note4gloss" name="note4gloss">
@@ -2855,21 +2855,21 @@ function HTMLformSource($source_id = "0")
 
 
     $rows.='	 <div class="row mb-3">
-                        <label for="tvocab_label" accesskey="l" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_alias).'</label>
+                        <label for="src_alias" accesskey="l" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_alias).'</label>
                             <div class="col-md-9">
                                             <input type="text" required placeholder="'.mb_ucfirst(LEGEND_alias).'" class="form-control" name="src_alias" id="src_alias" value="'.$array["src_alias"].'"/>
                             </div>
                         </div>';
 
     $rows.='	 <div class="row mb-3">
-                        <label for="tvocab_label" accesskey="l" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_src_note).'</label>
+                        <label for="src_note" accesskey="l" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_src_note).'</label>
                             <div class="col-md-9">
                                 <textarea class="form-control" type="text" required  rows="4" cols="50" placeholder="'.mb_ucfirst(LEGEND_src_note).'" class="form-control" name="src_note" id="src_note">'.$array["src_note"].'</textarea>
                             </div>
                         </div>';
 
     $rows.='	 <div class="row mb-3">
-                        <label for="tvocab_label" accesskey="l" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_URI2termURL).'</label>
+                        <label for="src_url" accesskey="l" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_URI2termURL).'</label>
                             <div class="col-md-9">
                                 <input type="text" type="url" placeholder="'.mb_ucfirst(LABEL_URI2termURL).'" class="form-control" name="src_url" id="src_url" value="'.$array["src_url"].'"/>
                             </div>

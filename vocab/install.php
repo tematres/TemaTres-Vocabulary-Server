@@ -553,7 +553,7 @@ function HTMLformInstall($lang_install)
 
     <!-- Select Basic -->
     <div class="row mb-3">
-      <label class="col-lg-4 col-form-label" for="tipo">'.mb_ucfirst(LABEL_TipoLenguaje).'</label>
+      <label class="col-lg-4 col-form-label" for="tipo_lang">'.mb_ucfirst(LABEL_TipoLenguaje).'</label>
       <div class="col-lg-4">
         <select id="tipo_lang" name="kos_type" class="form-select">
         '.doSelectForm($array_kos_types, "").'
@@ -665,7 +665,7 @@ function HTMLformInstall($lang_install)
 
         <!-- Select Basic -->
         <div class="row mb-3">
-          <label class="col-lg-4 col-form-label" for="selectbasic"><?php echo LABEL_Idioma;?></label>
+          <label class="col-lg-4 col-form-label" for="lang_install"><?php echo LABEL_Idioma;?></label>
           <div class="col-lg-4">
             <select id="lang_install" name="lang_install" onChange="document.lang.submit()" class="form-select">
               <option><?php echo LABEL_Idioma;?></option>
