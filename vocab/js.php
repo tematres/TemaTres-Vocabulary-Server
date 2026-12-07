@@ -349,17 +349,53 @@ $(document).ready(function(){
             });
 
 //filter table http://jsfiddle.net/giorgitbs/52ak9/1/
+//plain text, not a regular expression, and ignoring case and accents (educacion finds educación)
+function foldText(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
 $(document).ready(function () {
     (function ($) {
-        $('#filter').keyup(function () {
-            var rex = new RegExp($(this).val(), 'i');
-            $('.searchable tr').hide();
-            $('.searchable tr').filter(function () {
-                return rex.test($(this).text());
-            }).show();
+        $('#filter').on('input', function () {
+            var search = foldText($(this).val());
+            $('.searchable tr').each(function () {
+                $(this).toggle(foldText($(this).text()).indexOf(search) !== -1);
+            });
         })
 
     }(jQuery));
+});
+
+//sort a filterable table by a column: click a heading, click again to reverse
+$(document).ready(function () {
+    $('tbody.searchable').each(function () {
+        var tbody = $(this);
+        var headings = tbody.closest('table').find('thead th');
+        headings.each(function (column) {
+            var th = $(this);
+            if (th.text().trim() === '' || th.find('input, .visually-hidden').length) {
+                return;
+            }
+            var button = $('<button type="button" class="btn btn-link p-0 fw-semibold text-reset text-decoration-none"></button>');
+            button.append(th.contents()).append('<span class="sortMark ms-1 text-body-secondary" aria-hidden="true">\u21C5</span>');
+            th.empty().append(button);
+            button.on('click', function () {
+                var ascending = th.attr('aria-sort') !== 'ascending';
+                var collator = new Intl.Collator(undefined, {numeric: true, sensitivity: 'base'});
+                var rows = tbody.children('tr').get().map(function (row) {
+                    var cell = row.cells[column];
+                    return {row: row, key: cell ? cell.textContent.trim() : ''};
+                });
+                rows.sort(function (a, b) {
+                    var order = collator.compare(a.key, b.key);
+                    return ascending ? order : -order;
+                });
+                tbody.append(rows.map(function (item) { return item.row; }));
+                headings.removeAttr('aria-sort').find('.sortMark').text('\u21C5');
+                th.attr('aria-sort', ascending ? 'ascending' : 'descending');
+                button.find('.sortMark').text(ascending ? '\u25B2' : '\u25BC');
+            });
+        });
+    });
 });
 
 
