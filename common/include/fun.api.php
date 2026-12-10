@@ -1373,7 +1373,8 @@ function evalServiceParam($task, $arg)
             break;
 
         case 'letter':
-            $response = ((is_string($arg))&&(strlen($arg)==1)) ? array("task"=>$task,"arg"=>$arg) : array("error"=>"invalid input");
+            // one character, not one byte: a letter such as Ñ, Å or Ж is two bytes in UTF-8
+            $response = ((is_string($arg))&&((function_exists('mb_strlen') ? mb_strlen($arg, 'UTF-8') : strlen($arg))==1)) ? array("task"=>$task,"arg"=>$arg) : array("error"=>"invalid input");
             break;
 
 
