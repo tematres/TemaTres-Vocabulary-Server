@@ -885,7 +885,7 @@ function ARRAYverDatosTermino($tema_id)
       and t1.estado_id='13'
       and t2.estado_id='13'
       group by tema_id
-      order by rel.t_relacion,lower(t1.tema)"
+      order by rel.t_relacion,lower(t2.tema)"
     );
   };
 
