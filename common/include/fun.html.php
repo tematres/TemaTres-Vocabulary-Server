@@ -2218,24 +2218,27 @@ function TXTtermDefinition($array, $noteType = array("DF","NA","SN"))
 function HTMLdisplayRandomTerm($noteType = "NA")
 {
     $sql=SQLrandomTerms($noteType);
-    if (is_object($sql)) {
-        $arrayTerm=$sql->FetchRow();
-        $ARRAYdatosTermino=ARRAYverDatosTermino($arrayTerm["term_id"]);
-        for ($iNota=0; $iNota<(count($ARRAYdatosTermino["notas"])); ++$iNota) {
+
+    if(!is_object($sql)) return;
+
+    $arrayTerm=$sql->FetchRow();
+    $ARRAYdatosTermino=ARRAYverDatosTermino($arrayTerm["term_id"]);
+    for ($iNota=0; $iNota<(count($ARRAYdatosTermino["notas"])); ++$iNota) {
             if (($ARRAYdatosTermino["notas"][$iNota]["tipoNota"]==$noteType) && ($ARRAYdatosTermino["notas"][$iNota]["lang_nota"]==$_SESSION["CFGIdioma"])) {
                   $notes.=sanitizeNoteHTML(wiki2link($ARRAYdatosTermino["notas"][$iNota]["nota"])).' ' ;
             };// fin del for
-        }
-    if($iNota==0) exit;
-        $rows='<section class="card border-0 bg-body-tertiary shadow-sm mb-4"
-         aria-labelledby="featured-term-title"> <div class="card-body p-3 p-md-4"><h2 id="featured-term-title" class="card-title h3 mb-3">' ;
-        $rows.='  '.mb_ucfirst($arrayTerm["tema"]).'</h2>' ;
-        $rows.='      <div class="glossNote card-text mb-4"><p class="mb-2">'.$notes.'</p>' ;
-        $rows.='    <div class="d-grid d-sm-block"><a class="btn btn-primary" href="'.URL_BASE.'index.php?tema='.$arrayTerm["term_id"].'" title="'.mb_ucfirst(LABEL_Detalle).' '.$arrayTerm["tema"].'">'.mb_ucfirst(LABEL_Detalle).'</a></div>';
-        $rows.='  </div></section>' ;
     }
 
-return $rows;
+    $rows='<section class="card border-0 bg-body-tertiary shadow-sm mb-4"
+     aria-labelledby="featured-term-title"> <div class="card-body p-3 p-md-4"><h2 id="featured-term-title" class="card-title h3 mb-3">' ;
+    $rows.='  '.mb_ucfirst($arrayTerm["tema"]).'</h2>' ;
+    $rows.='      <div class="glossNote card-text mb-4"><p class="mb-2">'.$notes.'</p>' ;
+    $rows.='    <div class="d-grid d-sm-block"><a class="btn btn-primary" href="'.URL_BASE.'index.php?tema='.$arrayTerm["term_id"].'" title="'.mb_ucfirst(LABEL_Detalle).' '.$arrayTerm["tema"].'">'.mb_ucfirst(LABEL_Detalle).'</a></div>';
+    $rows.='  </div></section>' ;
+
+    if ($iNota>0) {
+        return $rows;
+    }
 }
 
 
