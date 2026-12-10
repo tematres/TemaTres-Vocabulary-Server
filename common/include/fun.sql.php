@@ -868,11 +868,17 @@ function ARRAYverDatosTermino($tema_id)
       "if(t1.tema_id='$tema_id',t2.tema_id,t1.tema_id) as tema_id,
       if(t1.tema_id='$tema_id',t2.tema,t1.tema) as tema,
       if(t1.tema_id='$tema_id',t2.isMetaTerm,t1.isMetaTerm) as isMetaTerm,
-      rel.t_relacion
+      if(t1.tema_id='$tema_id',t2.code,t1.code) as code,
+      c.idioma,
+      rel.t_relacion,
+      trr.value as rr_value,
+      trr.value_code as rr_code
       FROM
       $DBCFG[DBprefix]tabla_rel rel
       left join $DBCFG[DBprefix]tema t1 on t1.tema_id=rel.id_menor
       left join $DBCFG[DBprefix]tema t2 on t2.tema_id=rel.id_mayor
+      left join $DBCFG[DBprefix]config c on c.id=t2.tesauro_id
+      left join $DBCFG[DBprefix]values trr on trr.value_id=rel.rel_rel_id
       where
       rel.t_relacion in(2,3,4)
       and '$tema_id' = rel.id_menor
