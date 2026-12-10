@@ -102,7 +102,7 @@ if ($array_vocabulario["vocabulario_id"]==1) {
     $ARRAYcontactMail=ARRAYfetchValue('CONTACT_MAIL');
 
     $rows.='<div class="row mb-3">
-	           <label for="dia" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_Fecha).'</label>
+	           <label for="'.FORM_LABEL_FechaDia.'" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_Fecha).'</label>
 	                    <div class="col-md-9">
 		<select id="'.FORM_LABEL_FechaDia.'" name="'.FORM_LABEL_FechaDia.'">
 		<optgroup label="'.LABEL_dia.'">
@@ -138,7 +138,7 @@ if ($array_vocabulario["vocabulario_id"]==1) {
 
 
     $rows.='<div class="row mb-3">
-	           <label for="dcrights" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_Publisher).'</label>
+	           <label for="dcpublisher" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_Publisher).'</label>
 	                    <div class="col-md-9">
 	                        <input type="text" class="form-control"
 			 id="dcpublisher"

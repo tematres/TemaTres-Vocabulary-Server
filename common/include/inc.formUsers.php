@@ -66,7 +66,7 @@ $rows.='	<div class="row">
 			         </div>';
 
 			$rows.='<div class="row mb-3">
-								<label for="tvocab_id" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_userType).'</label>';
+								<label for="isAdmin" class="col-md-3 col-form-label">'.mb_ucfirst(LABEL_userType).'</label>';
             $rows.='<div class="col-md-9"><select class="form-select" name="isAdmin" id="isAdmin">';
             $rows.=doSelectForm(array('3#'.mb_ucfirst(LABEL_userIsColab),'2#'.mb_ucfirst(LABEL_userIsEditor),'1#'.mb_ucfirst(LABEL_userIsAdmin)), $dato_user["nivel"]);
             $rows.='</select></div>';
