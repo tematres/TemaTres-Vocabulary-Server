@@ -959,7 +959,7 @@ function ARRAYverDatosTermino($tema_id)
 
     $sql=SQL(
       "select",
-      "TT.tema_id as id,TT.tema,TT.code,TT.tema_id,TT.isMetaTerm,c.idioma,c.titulo
+      "TT.tema_id as id,TT.tema,TT.code,TT.tema_id,TT.isMetaTerm,TT.cuando,c.idioma,c.titulo
       from $DBCFG[DBprefix]tabla_rel as relaciones,
       $DBCFG[DBprefix]config as c,
       $DBCFG[DBprefix]tema as TT
