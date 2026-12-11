@@ -13,9 +13,9 @@ if ((stristr($_SERVER['REQUEST_URI'], "session.php") ) || ( !defined('T3_ABSPATH
 
 date_default_timezone_set("America/Argentina/Buenos_Aires");
 
-$CFG["Version"]        = "TemaTres 4.0";
+$CFG["Version"]        = "TemaTres 4.0.1";
 
-$CFG["VersionWebService"]        = "2.2";
+$CFG["VersionWebService"]        = "2.3";
 
 // ID del Tesauro por DEFAULT
 $CFG["DFT_TESA"] ='1';
