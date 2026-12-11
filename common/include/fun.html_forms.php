@@ -886,14 +886,14 @@ function HTMLformAdvancedTermReport($array)
         <option value="">'.mb_ucfirst(LABEL_FORM_nullValue).'</option>
         '.doSelectForm(array('create#'.mb_ucfirst(LABEL_DesdeFecha),'mod#'.mb_ucfirst(LABEL_fecha_modificacion)), "").'    </select>
     </div>
-    <div class="row mb-3 col-md-1">
+    <div class="col-6 col-lg-2 mt-2 mt-lg-0">
         <select class="form-select" id="fromDateMonth" name="fromDateMonth">
         <optgroup label="'.mb_ucfirst(LABEL_mes).'">
         '.doSelectForm($array_mes, $fecha_crea["mes"]).'
         </optgroup>
         </select>
     </div>
-    <div class="row mb-3 col-md-1">
+    <div class="col-6 col-lg-2 mt-2 mt-lg-0">
         <select class="form-select" id="fromDateYear" name="fromDateYear">
         <optgroup label="'.mb_ucfirst(LABEL_ano).'">
         '.doSelectForm($array_ano, $fecha_crea["ano"]).'
@@ -969,9 +969,11 @@ function HTMLformAdvancedTermReport($array)
 
 <!--  Checkboxes (inline) -->
 <div class="row mb-3">
-    <label class="col-lg-4 col-form-label" for="csv_encodeAdvance">'.mb_ucfirst(LABEL_encode).' latin1</label>
-    <div class="col-lg-4">
-        <input name="csv_encode" id="csv_encodeAdvance" value="latin1" type="checkbox">
+    <div class="col-lg-8 offset-lg-4">
+        <div class="form-check">
+            <input class="form-check-input" name="csv_encode" id="csv_encodeAdvance" value="latin1" type="checkbox">
+            <label class="form-check-label" for="csv_encodeAdvance">'.mb_ucfirst(LABEL_encode).' latin1</label>
+        </div>
     </div>
 </div>
 <!-- Button -->
@@ -1032,10 +1034,12 @@ function HTMLformSimpleTermReport($array)
 
     if ($CFG["_CHAR_ENCODE"]=='utf-8') {
         $rows.='<div class="row mb-3">
-        <input type="checkbox" name="csv_encode" id="csv_encodeSimple" value="latin1"/>
-        <div class="col-md-4">
-        <label for="csv_encodeSimple">'.mb_ucfirst(LABEL_encode).' latin1</label>
+        <div class="col-md-9 offset-md-3">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="csv_encode" id="csv_encodeSimple" value="latin1"/>
+                <label class="form-check-label" for="csv_encodeSimple">'.mb_ucfirst(LABEL_encode).' latin1</label>
             </div>
+        </div>
         </div>';
     }
     $rows.='<div class="row mb-3">
@@ -1072,19 +1076,15 @@ function HTMLformMappedTermReport($array)
     $SQLtvocabs=SQLtargetVocabulary();
     while ($ARRAYtvocabs=$SQLtvocabs->FetchRow()) {
         $i_tvocab=++$i_tvocab;
-        $rows.='<div class="row mb-3">
-        <input name="tvocabs[]" type="checkbox" id="tvocab_id'.$ARRAYtvocabs["tvocab_id"].'" value="'.$ARRAYtvocabs["tvocab_id"].'" />
-        <div class="col-md-4">
-        <label for="tvocab_id'.$ARRAYtvocabs["tvocab_id"].'">'.$ARRAYtvocabs["tvocab_label"].'</label>
-            </div>
+        $rows.='<div class="form-check mb-2">
+        <input class="form-check-input" name="tvocabs[]" type="checkbox" id="tvocab_id'.$ARRAYtvocabs["tvocab_id"].'" value="'.$ARRAYtvocabs["tvocab_id"].'" />
+        <label class="form-check-label" for="tvocab_id'.$ARRAYtvocabs["tvocab_id"].'">'.$ARRAYtvocabs["tvocab_label"].'</label>
         </div>';
     }
 
-    $rows.='	<div class="row mb-3">
-        <label class="col-lg-4 col-form-label" for="csv_encodeTargetVocab">'.mb_ucfirst(LABEL_encode).' latin1</label>
-        <div class="col-lg-4">
-            <input name="csv_encode" id="csv_encodeTargetVocab" value="latin1" type="checkbox">
-        </div>
+    $rows.='	<div class="form-check mb-3">
+        <input class="form-check-input" name="csv_encode" id="csv_encodeTargetVocab" value="latin1" type="checkbox">
+        <label class="form-check-label" for="csv_encodeTargetVocab">'.mb_ucfirst(LABEL_encode).' latin1</label>
     </div>';
 
     $rows.='<div class="row mb-3">
@@ -1130,30 +1130,20 @@ function HTMLformNullNotesTermReport($array)
     while ($ARRAYnoteType=$sqlNoteType->FetchRow()) {
         $i_note=++$i_note;
         $varNoteType=(in_array($ARRAYnoteType["value_id"], array(8,9,10,11,15))) ? arrayReplace(array(8,9,10,11,15), array($LabelNA,$LabelNH,$LabelNB,$LabelNP,$LabelNC), $ARRAYnoteType["value_id"]) : $ARRAYnoteType["value"];
-        $rows.='<div class="row mb-3">
-        <div class="col-md-4">
-        <label for="note_type'.$ARRAYnoteType["value_id"].'">'.$varNoteType.'</label>
-        </div>
-        <div class="col-md-2">
-        <input name="note_type_null" type="radio" id="note_type'.$ARRAYnoteType["value_id"].'" value="'.$ARRAYnoteType["value_code"].'" />
-            </div>
+        $rows.='<div class="form-check mb-2">
+        <input class="form-check-input" name="note_type_null" type="radio" id="note_type'.$ARRAYnoteType["value_id"].'" value="'.$ARRAYnoteType["value_code"].'" />
+        <label class="form-check-label" for="note_type'.$ARRAYnoteType["value_id"].'">'.$varNoteType.'</label>
         </div>';
     }
-    $rows.='<div class="row mb-3">
-    <div class="col-md-4">
-    <label for="note_typeNULL0">'.mb_ucfirst(LABELnoNotes).'</label>
-    </div>
-    <div class="col-md-2">
-    <input name="note_type_null" type="radio" id="note_typeNULL0" value="0" />
-        </div>
+    $rows.='<div class="form-check mb-3">
+    <input class="form-check-input" name="note_type_null" type="radio" id="note_typeNULL0" value="0" />
+    <label class="form-check-label" for="note_typeNULL0">'.mb_ucfirst(LABELnoNotes).'</label>
     </div>';
 
-    $rows.='	<div class="row mb-3">
-            <label class="col-lg-4 col-form-label" for="csv_encodeNotes">'.mb_ucfirst(LABEL_encode).' latin1</label>
-            <div class="col-lg-4">
-                <input name="csv_encode" id="csv_encodeNotes" value="latin1" type="checkbox">
-            </div>
-        </div>';
+    $rows.='	<div class="form-check mb-3">
+        <input class="form-check-input" name="csv_encode" id="csv_encodeNotes" value="latin1" type="checkbox">
+        <label class="form-check-label" for="csv_encodeNotes">'.mb_ucfirst(LABEL_encode).' latin1</label>
+    </div>';
     $rows.='<div class="row mb-3">
                             <div class="col-md-12 text-center">
                             <input type="submit" class="btn btn-primary" id="boton" name="boton" value="'.mb_ucfirst(LABEL_Guardar).'"/>
