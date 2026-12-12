@@ -1419,7 +1419,7 @@ function HTMLformTargetVocabularySuggested($arrayTterm, $t_relation, $string_sea
             $value["source_date"]=XSSprevent($value["source_date"]);
             //check for duplicated term
             // look up the name as abm_tema() will store it
-            $SQLcheck_term=SQLbuscaExacta(sanitizeTermName($value["string"]));
+            $SQLcheck_term=SQLbuscaExacta($value["string"]);
             $is_duplicated=(SQLcount($SQLcheck_term)>0) ? true : false;
             $rows.= '<tr>';
 

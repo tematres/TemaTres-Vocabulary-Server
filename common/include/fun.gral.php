@@ -813,6 +813,9 @@ function utf8($txt)
 function XSSprevent($string)
 {
     if(is_null($string)) return;
+
+    $string=trim((string) $string);
+
     $string = str_replace(array ('<',">",'"' ), array ('','',''), (string)$string);
     //$string = str_replace(array ('<',">","&",'"' ), array ('','','',''), (string)$string);
 
@@ -828,13 +831,6 @@ function XSSprevent($string)
     $clean_string = str_replace('"', '', $clean_string);
 
     return $clean_string;
-}
-
-
-// a term name as abm_tema() stores it (trimmed again, so that applying it twice gives the same name); names are UTF-8, as the pages and forms are
-function sanitizeTermName($string)
-{
-    return trim(XSSprevent(trim((string) $string)));
 }
 
 
