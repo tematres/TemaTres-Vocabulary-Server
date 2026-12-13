@@ -1721,9 +1721,6 @@ function HTMLtermMetadata($arrayTerm, $arrayCantRelaciones)
     global $CFG;
 
     $metadataSchemas = array('bs8723','dc','mads','skos','ttl','vdex','xtm','zthes','tbx','json','jsonld');
-    $enabledXmlMetadata = (isset($CFG["ENABLES_XML_METADATA"]) && is_array($CFG["ENABLES_XML_METADATA"]))
-        ? array_intersect($metadataSchemas, $CFG["ENABLES_XML_METADATA"])
-        : array();
 
     $fecha_crea=do_fecha($arrayTerm["cuando"]);
     $fecha_estado=do_fecha($arrayTerm["cuando_estado"]);
@@ -1733,7 +1730,11 @@ function HTMLtermMetadata($arrayTerm, $arrayCantRelaciones)
         $ARRAYuserData4term=ARRAYuserData4term($arrayTerm["tema_id"]);
         $termCreator=' ('.$ARRAYuserData4term["c_nombres"].' '.$ARRAYuserData4term["c_apellido"].')' ;
         $termMod=' ('.$ARRAYuserData4term["m_nombres"].' '.$ARRAYuserData4term["m_apellido"].')' ;
+        $enabledXmlMetadata=$metadataSchemas;
     } else {
+    $enabledXmlMetadata = (isset($CFG["ENABLES_XML_METADATA"]) && is_array($CFG["ENABLES_XML_METADATA"]))
+        ? array_intersect($metadataSchemas, $CFG["ENABLES_XML_METADATA"])
+        : array();
         $termCreator='';
         $termMod='';
     }

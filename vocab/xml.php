@@ -9,10 +9,17 @@ require "config.tematres.php";
 
 $schema=array2value("schema",$_GET);
 $schema=configValue($schema, '', array('skos','zthes','vdex','bs8723','mads','xtm','dc','json','jsonld','rss','tbx','ttl'));
+
 $metadataSchemas=array('skos','zthes','vdex','bs8723','mads','xtm','dc','json','jsonld','tbx','ttl');
-$enabledXmlMetadata = (isset($CFG["ENABLES_XML_METADATA"]) && is_array($CFG["ENABLES_XML_METADATA"]))
+
+if (evalUserLevel($_SESSION[$_SESSION["CFGURL"]])>0) {// For users all schemas are enable
+    $enabledXmlMetadata=$metadataSchemas;
+    }else{
+    $enabledXmlMetadata = (isset($CFG["ENABLES_XML_METADATA"]) && is_array($CFG["ENABLES_XML_METADATA"]))
     ? array_intersect($metadataSchemas, $CFG["ENABLES_XML_METADATA"])
     : array();
+    }
+
 $skosMeta=array2value("skosMeta",$_GET);
 $skosNode=array2value("skosNode",$_GET);
 
