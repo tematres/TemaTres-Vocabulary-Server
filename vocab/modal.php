@@ -35,22 +35,45 @@ if ((is_numeric(@$_GET["tvocab_id"]))) {
 function HTMLmodalTerm($arrayTermData)
 {
     $HTMLactions='';
+    $canViewRelations = in_array(
+        evalUserLevel($_SESSION[$_SESSION["CFGURL"]]),
+        array(1, 2),
+        true
+    );
+
     // is foreing term
     if (isset($arrayTermData["arraydata"]["tterm_uri"])) {
-        $arrayTterm = ttermFullMetadata($arrayTermData["arraydata"]["tterm_uri"]);
+        $arrayTterm = ttermFullMetadata(
+            $arrayTermData["arraydata"]["tterm_uri"],
+            $canViewRelations
+        );
         $arrayTermData["arraydata"]["titTema"] = $arrayTterm["tterm"]["string"];
         $arrayTermData["arraydata"]["tema_id"] = $arrayTterm["tterm"]["term_id"];
 
-        $HTMLtermRelations = HTMLsimpleForeignTerm($arrayTterm, $arrayTterm["URL_ttermData"]);
+        if ($canViewRelations) {
+            $HTMLtermRelations = HTMLsimpleForeignTerm($arrayTterm, $arrayTterm["URL_ttermData"]);
+        }
         $HTMLlinkTerm = '<a href="'.$arrayTterm["URL_ttermData"]["tterm_url"].'" target="_blank" title="'.$arrayTermData["arraydata"]["titTema"].'">'.$arrayTermData["arraydata"]["titTema"].'</a>';
         $HTMLlinkTerm .= ' @ '.$arrayTterm["tvocab"]["tvocab_title"];
     } else {
-        $HTMLtermRelations= HTMLsimpleTerm($arrayTermData);
+        if ($canViewRelations) {
+            $HTMLtermRelations= HTMLsimpleTerm($arrayTermData);
+        }
         $HTMLlinkTerm=HTMLlinkTerm(array("tema_id"=>$arrayTermData["arraydata"]["tema_id"], "tema"=>$arrayTermData["arraydata"]["titTema"]));
         // details and accept links for admin and editor
-        if (in_array(evalUserLevel($_SESSION[$_SESSION["CFGURL"]]), array('1','2'))) {
+        if ($canViewRelations) {
             $HTMLactions=HTMLcandidateActions($arrayTermData["arraydata"], '');
         }
+    }
+
+    $HTMLtermDetails = '';
+    if ($canViewRelations) {
+        $HTMLtermDetails = '
+                        <div class="te">'.$HTMLtermRelations["BTrows"].'</div>
+                        <div class="te">'.$HTMLtermRelations["UFrows"].'</div>
+                        <div class="te">'.$HTMLtermRelations["NTrows"].'</div>
+                        <div class="te">'.$HTMLtermRelations["RTrows"].'</div>
+                        <div class="notas">'.HTMLNotasTermino($arrayTermData["arraydata"]).'</div>';
     }
 
     $rows='<!-- Modal -->
@@ -62,11 +85,7 @@ function HTMLmodalTerm($arrayTermData)
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="'.mb_ucfirst(LABEL_close).'"></button>
                 </div>
                 <div class="modal-body">
-                        <div class="te">'.$HTMLtermRelations["BTrows"].'</div>
-                        <div class="te">'.$HTMLtermRelations["UFrows"].'</div>
-                        <div class="te">'.$HTMLtermRelations["NTrows"].'</div>
-                        <div class="te">'.$HTMLtermRelations["RTrows"].'</div>
-                        <div class="notas">'.HTMLNotasTermino($arrayTermData["arraydata"]).'</div>
+                    '.$HTMLtermDetails.'
                 <div class="modal-footer">'.$HTMLactions.'
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">'.mb_ucfirst(LABEL_close).'</button>
                 </div>
