@@ -2379,7 +2379,7 @@ function ARRAYverDatosTermino($tema_id)
       $ARRAYtopTerm=ARRAYmyTopTerm($term_id);
 
       // excluir cualquier término que esté en el árbol
-      $TTterm_exclude=($ARRAYtopTerm["tema_id"]>0) ? ' (i.indice like \"%|'.$ARRAYtopTerm["tema_id"].'|%\" or i.tema_id='.$ARRAYtopTerm["tema_id"].') and ' : '';
+      $TTterm_exclude=($ARRAYtopTerm["tema_id"]>0) ? ' (i.indice like \'%|'.$ARRAYtopTerm["tema_id"].'|%\' or i.tema_id='.$ARRAYtopTerm["tema_id"].') and ' : '';
 
       $_SESSION["id_tesa"]=secure_data($_SESSION["id_tesa"], "int");
 
