@@ -469,6 +469,76 @@ function ARRAYverTerminoBasico($tema_id)
   return $sql->FetchRow();
 };
 
+function ARRAYtermDataWithRelations($tema_id)
+{
+  $term=ARRAYverTerminoBasico($tema_id);
+  if (!is_array($term)) {
+    return array();
+  }
+
+  $result=array(
+    "term_id"=>$term["tema_id"],
+    "string"=>$term["tema"],
+    "isMetaTerm"=>$term["isMetaTerm"],
+    "date_create"=>$term["cuando"],
+    "date_mod"=>$term["cuando_final"],
+    "code"=>$term["code"],
+    "lang"=>$term["idioma"],
+    "narrower_terms"=>array(),
+    "broader_terms"=>array(),
+    "related_terms"=>array(),
+    "alternative_terms"=>array()
+  );
+
+  $sql=SQLverTerminosE($term["tema_id"]);
+  while ($array=$sql->FetchRow()) {
+    $result["narrower_terms"][]=array(
+      "term_id"=>$array["id_tema"],
+      "string"=>$array["tema"],
+      "code"=>$array["code"],
+      "isMetaTerm"=>$array["isMetaTerm"],
+      "relation_type_id"=>$array["t_relacion"],
+      "relation_type"=>"NT",
+      "relation_code"=>$array["rr_code"],
+      "relation_label"=>$array["rr_value"]
+    );
+  }
+
+  $sql=SQLterminosDirectos($term["tema_id"]);
+  while ($array=$sql->FetchRow()) {
+    switch ((string) $array["t_relacion"]) {
+      case '2':
+        $list="related_terms";
+        $relationType="RT";
+        break;
+      case '3':
+        $list="broader_terms";
+        $relationType="BT";
+        break;
+      case '4':
+        $list="alt_terms";
+        $relationType="UF";
+        break;
+      default:
+        continue 2;
+    }
+
+    $result[$list][]=array(
+      "term_id"=>$array["tema_id"],
+      "string"=>$array["tema"],
+      "code"=>$array["code"],
+      "lang"=>$array["idioma"],
+      "isMetaTerm"=>$array["isMetaTerm"],
+      //"relation_type_id"=>$array["t_relacion"],
+      "relation_type"=>$relationType,
+      "relation_code"=>$array["rr_code"],
+      "relation_label"=>$array["rr_value"]
+    );
+  }
+
+  return $result;
+}
+
 
 //
 // ARRAY de datos de una nota

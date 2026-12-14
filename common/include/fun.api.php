@@ -275,6 +275,11 @@ class XMLvocabularyServices
         return $result;
     }
 
+    function fetchTermFull($tema_id)
+    {
+        return ARRAYtermDataWithRelations($tema_id);
+    }
+
 
     // Devuelve detalles de un tema para un código
     // Retrieve simple term data for given code
@@ -864,6 +869,11 @@ class XMLvocabularyServices
         $array['fetchTerm']['arg'] = 'one ID (int)';
         $array['fetchTerm']['example'] = $_SESSION["CFGURL"].'services.php?task=fetchTerm&arg=1';
 
+        $array['fetchTermFull']['action'] = 'Retrieve full term data and direct relationships';
+        $array['fetchTermFull']['task'] = 'fetchTermFull';
+        $array['fetchTermFull']['arg'] = 'one ID (int)';
+        $array['fetchTermFull']['example'] = $_SESSION["CFGURL"].'services.php?task=fetchTermFull&arg=1';
+
         $array['fetchAlt']['action'] = ' Retrieve alternative/non prefered terms for one ID ';
         $array['fetchAlt']['task'] = 'fetchAlt';
         $array['fetchAlt']['arg'] = 'one ID (int)';
@@ -1046,8 +1056,8 @@ function fetchVocabularyService($task, $arg, $output = "xml")
                 break;
 
             case 'fetchTermFull':
-                // Devuelve detalles competos de un tema (tema + notas)
-                // array(tema_id,string,hasMoreUp,term_type,date_create,date_mod,numNotes)
+                // Devuelve datos completos del término y sus relaciones directas
+                $response = $service->fetchTermFull($arg);
                 break;
 
             case 'fetchTerm':

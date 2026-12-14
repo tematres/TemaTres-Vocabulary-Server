@@ -256,7 +256,7 @@ function ARRAYttermData($dataTterm)
 }
 
 
-function ttermFullMetadata($tterm_url)
+function ttermFullMetadata($tterm_url, $includeRelations = true)
 {
     //parse URL
     $URL_ttermData=URIterm2array($tterm_url);
@@ -275,27 +275,32 @@ function ttermFullMetadata($tterm_url)
         return false;
     }
 
-    $tterm_NarrowerTerms = getURLdata($URL_ttermData["URL_service"].'?task=fetchDown&arg='.$URL_ttermData["tterm_id"]);
+    $arrayTtermNT = array();
+    $arrayTtermBT = array();
+    $arrayTtermRT = array();
+    if ($includeRelations) {
+        $tterm_NarrowerTerms = getURLdata($URL_ttermData["URL_service"].'?task=fetchDown&arg='.$URL_ttermData["tterm_id"]);
 
-    if ($tterm_NarrowerTerms->resume->cant_result > 0) {
-        foreach ($tterm_NarrowerTerms->result->term as $value) {
-            $arrayTtermNT[]=array("term_id"=>(int)$value->term_id,"string"=>(string)$value->string,"rtype"=>(string)$value->relation_code);
+        if ($tterm_NarrowerTerms->resume->cant_result > 0) {
+            foreach ($tterm_NarrowerTerms->result->term as $value) {
+                $arrayTtermNT[]=array("term_id"=>(int)$value->term_id,"string"=>(string)$value->string,"rtype"=>(string)$value->relation_code);
+            }
         }
-    }
 
-    $tterm_DirectTerms = getURLdata($URL_ttermData["URL_service"].'?task=fetchDirectTerms&arg='.$URL_ttermData["tterm_id"]);
-    if ($tterm_DirectTerms->resume->cant_result > 0) {
-        foreach ($tterm_DirectTerms->result->term as $value) {
-            switch ((int) $value->relation_type_id) {
-                case '2':
-                    $arrayTtermRT[]=array("term_id"=>(int)$value->term_id,"string"=>(string)$value->string,"rtype"=>(string)$value->relation_code);
-                    break;
-                case '3':
-                    $arrayTtermBT[]=array("term_id"=>(int)$value->term_id,"string"=>(string)$value->string,"rtype"=>(string)$value->relation_code);
-                    break;
-                case '4':
-                    $arrayTtermUF[]=array("term_id"=>(int)$value->term_id,"string"=>(string)$value->string,"rtype"=>(string)$value->relation_code);
-                    break;
+        $tterm_DirectTerms = getURLdata($URL_ttermData["URL_service"].'?task=fetchDirectTerms&arg='.$URL_ttermData["tterm_id"]);
+        if ($tterm_DirectTerms->resume->cant_result > 0) {
+            foreach ($tterm_DirectTerms->result->term as $value) {
+                switch ((int) $value->relation_type_id) {
+                    case '2':
+                        $arrayTtermRT[]=array("term_id"=>(int)$value->term_id,"string"=>(string)$value->string,"rtype"=>(string)$value->relation_code);
+                        break;
+                    case '3':
+                        $arrayTtermBT[]=array("term_id"=>(int)$value->term_id,"string"=>(string)$value->string,"rtype"=>(string)$value->relation_code);
+                        break;
+                    case '4':
+                        $arrayTtermUF[]=array("term_id"=>(int)$value->term_id,"string"=>(string)$value->string,"rtype"=>(string)$value->relation_code);
+                        break;
+                }
             }
         }
     }
