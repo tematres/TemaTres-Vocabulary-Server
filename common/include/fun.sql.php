@@ -473,7 +473,7 @@ function ARRAYtermDataWithRelations($tema_id)
 {
   $term=ARRAYverTerminoBasico($tema_id);
   if (!is_array($term)) {
-    return array();
+    return false;
   }
 
   $result=array(

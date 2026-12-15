@@ -277,7 +277,13 @@ class XMLvocabularyServices
 
     function fetchTermFull($tema_id)
     {
-        return ARRAYtermDataWithRelations($tema_id);
+        $array=ARRAYtermDataWithRelations($tema_id);
+
+        if (is_array($array)) {
+            $result["result"]["term"]=$array;
+        }
+
+        return $result;    
     }
 
 
