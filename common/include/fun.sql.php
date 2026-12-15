@@ -3177,7 +3177,7 @@ function SQLupdateTemaTresVersion($ver2ver)
           }
 
           $ctrl=ARRAYfetchValue('4', 'FT');
-          if (!$ctrl[value_id]) {
+          if (!$ctrl["value_id"]) {
             $sqlvalue=SQL(
               "insert",
               "into `".$prefix."values` (`value_type`, `value`, `value_order`, `value_code`) VALUES
