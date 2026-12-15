@@ -1472,7 +1472,7 @@ if ($_SESSION[$_SESSION["CFGURL"]]["ssuser_nivel"]=='1') {
           $value_code=($_POST["CFG_SUGGESTxWORD"]=='00') ? '0' : secure_data($_POST["CFG_SUGGESTxWORD"], "int");
           $sql1_6x1_7b=SQL(
             "insert",
-            "into `".$DBCFG[DBprefix]."values` (`value_type`, `value`, `value_order`, `value_code`) VALUES
+            "into `".$DBCFG["DBprefix"]."values` (`value_type`, `value`, `value_order`, `value_code`) VALUES
             ('config', 'CFG_SUGGESTxWORD', NULL, '$value_code')"
           );
         }
@@ -1482,7 +1482,7 @@ if ($_SESSION[$_SESSION["CFGURL"]]["ssuser_nivel"]=='1') {
           $value_code=($_POST["CFG_PUBLISH"]=='00') ? '0' : secure_data($_POST["CFG_PUBLISH"], "int");
           $sql20x201a=SQL(
             "insert",
-            "into `".$DBCFG[DBprefix]."values` (`value_type`, `value`, `value_order`, `value_code`) VALUES
+            "into `".$DBCFG["DBprefix"]."values` (`value_type`, `value`, `value_order`, `value_code`) VALUES
             ('config', 'CFG_PUBLISH', NULL, '$value_code')"
           );
         }
@@ -1491,7 +1491,7 @@ if ($_SESSION[$_SESSION["CFGURL"]]["ssuser_nivel"]=='1') {
           $value_code=($_POST["CFG_ALLOW_DUPLICATED"]=='00') ? '0' : secure_data($_POST["CFG_ALLOW_DUPLICATED"], "int");
           $sql20x201a=SQL(
             "insert",
-            "into `".$DBCFG[DBprefix]."values` (`value_type`, `value`, `value_order`, `value_code`) VALUES
+            "into `".$DBCFG["DBprefix"]."values` (`value_type`, `value`, `value_order`, `value_code`) VALUES
             ('config', 'CFG_ALLOW_DUPLICATED', NULL, '$value_code')"
           );
         }
@@ -1671,13 +1671,13 @@ if ($_SESSION[$_SESSION["CFGURL"]]["ssuser_nivel"]=='1') {
       } else {
         //actualiza solo datos consignados
 
-        $array[tvocab_label]=$DB->qstr($_POST[tvocab_label]);
-        $array[tvocab_tag]=$DB->qstr($_POST[tvocab_tag]);
-        $array[tvocab_status]=$DB->qstr($_POST[tvocab_status]);
+        $array["tvocab_label"]=$DB->qstr($_POST["tvocab_label"]);
+        $array["tvocab_tag"]=$DB->qstr($_POST["tvocab_tag"]);
+        $array["tvocab_status"]=$DB->qstr($_POST["tvocab_status"]);
 
-        $array[tvocab_label]=$DB->qstr($_POST[tvocab_label]);
-        $array[tvocab_tag]=$DB->qstr($_POST[tvocab_tag]);
-        $array[tvocab_status]=$DB->qstr($_POST[tvocab_status]);
+        $array["tvocab_label"]=$DB->qstr($_POST["tvocab_label"]);
+        $array["tvocab_tag"]=$DB->qstr($_POST["tvocab_tag"]);
+        $array["tvocab_status"]=$DB->qstr($_POST["tvocab_status"]);
 
 
         $sql=SQL(
@@ -2545,7 +2545,7 @@ function do_sitemap()
 
     $rows.='<url>';
     $rows.='    <loc>'.$_SESSION["CFGURL"].'?tema='.$array["id"].'</loc>';
-    $rows.='    <lastmod>'.$fecha["ano"].'-'.$fecha[mes].'-'.$fecha["dia"].'</lastmod>';
+    $rows.='    <lastmod>'.$fecha["ano"].'-'.$fecha["mes"].'-'.$fecha["dia"].'</lastmod>';
     $rows.='    <changefreq>weekly</changefreq>';
     $rows.='    <priority>0.7</priority>';
     $rows.='</url>';
@@ -4325,7 +4325,7 @@ function TXTalphaList4term($term_id, $params = array())
       //Remisiones de equivalencias y no preferidos
       $sqlNoPreferidos=SQLterminosValidosUF($arrayTema["id"]);
       while ($arrayNoPreferidos=$sqlNoPreferidos->FetchRow()) {
-        $acronimo=arrayReplace(array("4","5","6","7"), array(USE_termino,EQP_acronimo,EQ_acronimo,NEQ_acronimo), $arrayNoPreferidos[t_relacion]);
+        $acronimo=arrayReplace(array("4","5","6","7"), array(USE_termino,EQP_acronimo,EQ_acronimo,NEQ_acronimo), $arrayNoPreferidos["t_relacion"]);
         $referencia_mapeo = ($arrayNoPreferidos["vocabulario_id"]!=='1') ? ' ('.$arrayNoPreferidos["titulo"].')' : ''."\r\n";
         $txt.="\n".$arrayTema["tema"] . $referencia_mapeo ;
         $txt.='	'.$acronimo.$arrayNoPreferidos["rr_code"].': '.$arrayNoPreferidos["tema_pref"]."\r\n";
