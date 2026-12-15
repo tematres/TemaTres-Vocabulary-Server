@@ -2827,6 +2827,10 @@ function ARRAYverDatosTermino($tema_id)
     {
 
       global $DBCFG;
+      $tvocab_ids=(array) $tvocab_ids;
+      $tvocabs=array();
+      $select='';
+      $leftjoin='';
       $SQLtvocabs=SQLtargetVocabulary();
 
       while ($ARRAYtvocabs=$SQLtvocabs->FetchRow()) {
