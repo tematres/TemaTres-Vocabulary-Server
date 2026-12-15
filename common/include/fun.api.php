@@ -281,7 +281,7 @@ class XMLvocabularyServices
 
         if (is_array($array)) {
             $result["result"]["term"]=$array;
-        }
+        }else
 
         return $result;    
     }
@@ -592,11 +592,10 @@ class XMLvocabularyServices
         while ($array=$sql->FetchRow()) {
             $i=++$i;
             $arrayIndex=explode('|', $array["indice"]);
-            $result["result"][$array["id_definitivo"]]= array(
-            "term_id"=>$array["id_definitivo"],
-            "string"=>($array["termino_preferido"]) ? $array["termino_preferido"] : $array["tema"],
+            $result["result"][$array["tema_id"]]= array(
+            "term_id"=>$array["tema_id"],
+            "string"=> $array["tema"],
             "isMetaTerm"=>$array["isMetaTerm"],
-            "no_term_string"=>($array["termino_preferido"]) ? $array["tema"] : false ,
             "index"=>$array["indice"],
             "order" => $i
             );

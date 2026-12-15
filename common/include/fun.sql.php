@@ -257,40 +257,23 @@ function SQLsearchInNotes($texto, $params = array())
   $codUP=UP_acronimo;
 
   //Control de estados
-  $where=(evalUserLevel($_SESSION[$_SESSION["CFGURL"]])=='0') ? " and tema.estado_id='13' " : "";
+  $where=(evalUserLevel($_SESSION[$_SESSION["CFGURL"]])=='0') ? " and tema.estado_id=13 " : "";
 
-  //Check is include or not meta terms
-  $where.=(CFG_SEARCH_METATERM==0) ? " and tema.isMetaTerm=0 " : "";
-
-  $sql=SQLo(
-    "select",
-    "if(temasPreferidos.tema_id is not null,relaciones.id_menor,tema.tema_id) id_definitivo,
-    tema.tema_id,
+  $sql=SQLo("select","tema.tema_id,
     tema.tema,
     tema.estado_id,
-    relaciones.t_relacion,
-    temasPreferidos.tema as termino_preferido,
     i.indice,
-    v.value_id as rel_rel_id,
-    v.value as rr_value,
-    v.value_code as rr_code,
     MATCH (n.nota) AGAINST (?) AS relevance
     from $DBCFG[DBprefix]notas as n,
     $DBCFG[DBprefix]tema as tema
-    left join $DBCFG[DBprefix]tabla_rel as relaciones on relaciones.id_mayor=tema.tema_id
-    left join $DBCFG[DBprefix]tema as temasPreferidos on temasPreferidos.tema_id=relaciones.id_menor
-    and tema.tema_id=relaciones.id_mayor
-    and relaciones.t_relacion in (4,5,6,7)
     left join $DBCFG[DBprefix]indice i on i.tema_id=tema.tema_id
-    left join $DBCFG[DBprefix]values v on v.value_id = relaciones.rel_rel_id
     where
     n.id_tema=tema.tema_id
-    and (MATCH (tema.tema) AGAINST (? IN BOOLEAN MODE)
-    or MATCH (n.nota) AGAINST (? IN BOOLEAN MODE))
+    and MATCH (n.nota) AGAINST (? IN BOOLEAN MODE)
     $where
     group by tema.tema_id
     order by relevance desc,lower(tema.tema)",
-    array($texto,$texto,$texto)
+    array($texto,$texto)
   );
 
   return $sql;
