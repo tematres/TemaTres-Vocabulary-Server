@@ -285,12 +285,12 @@ function SQLsearchInNotes($texto, $params = array())
     left join $DBCFG[DBprefix]values v on v.value_id = relaciones.rel_rel_id
     where
     n.id_tema=tema.tema_id
-    and MATCH (tema.tema,n.nota)
-    AGAINST (? IN BOOLEAN MODE)
+    and (MATCH (tema.tema) AGAINST (? IN BOOLEAN MODE)
+    or MATCH (n.nota) AGAINST (? IN BOOLEAN MODE))
     $where
     group by tema.tema_id
     order by relevance desc,lower(tema.tema)",
-    array($texto,$texto)
+    array($texto,$texto,$texto)
   );
 
   return $sql;

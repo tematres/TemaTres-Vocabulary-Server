@@ -579,6 +579,10 @@ class XMLvocabularyServices
 
         $sql=SQLsearchInNotes($string);
 
+        if (!is_object($sql)) {
+            return array();
+        }
+
         while ($array=$sql->FetchRow()) {
             $i=++$i;
             $arrayIndex=explode('|', $array["indice"]);
