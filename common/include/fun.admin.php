@@ -442,6 +442,8 @@ if($user_nivel_id==3){//is colab
   }
 
 
+};// fin de llamdas de funciones de gestion
+
   //////////////////////////////////////////////////////////////////////////
   ///////////////////// functions //////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////
@@ -552,13 +554,6 @@ if($user_nivel_id==3){//is colab
 
     return sql2csv($sql, string2url($_SESSION["CFGTitulo"]).'.csv', $_GET["csv_encode"]);
   }
-
-
-
-
-};// fin de llamdas de funciones de gestion
-
-
 
 //
 // FUNCIONES DE ABM TERMINOS   ###############################
