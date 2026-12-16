@@ -281,7 +281,7 @@ class XMLvocabularyServices
 
         if (is_array($array)) {
             $result["result"]["term"]=$array;
-        }else
+        }
 
         return $result;    
     }
