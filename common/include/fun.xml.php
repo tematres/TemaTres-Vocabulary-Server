@@ -24,13 +24,13 @@ function Do_Dspace_node($tema_id)
 
     global $CFG;
 
-    $noteNote='';
     $sql=SQLverTerminosE($tema_id);
 
     $node='<isComposedBy>';
 
 
     while ($array=$sql->FetchRow()) {
+        $noteNote='';
         $sqlNotes=SQLdatosTerminoNotas($array["id_tema"],array("NA"));
         while ($arrayNotes=$sqlNotes->FetchRow()) {
             $noteNote.='<hasNote>'.xmlentities($arrayNotes["nota"], false, false).'</hasNote>';
@@ -193,8 +193,6 @@ function do_nodo_zthes($idTema)
                     break;
 
                 case 'DF':
-                    $meta_tag.='<termNote label="Definition">'.xmlentities($datosTermino["notas"][$iNota]["nota"].TXTsource4note($datosTermino["notas"][$iNota]["id"]), true).'</termNote>';
-
                 case 'DEF':
                     $meta_tag.='<termNote label="Definition">'.xmlentities($datosTermino["notas"][$iNota]["nota"].TXTsource4note($datosTermino["notas"][$iNota]["id"]), true).'</termNote>';
                     break;
