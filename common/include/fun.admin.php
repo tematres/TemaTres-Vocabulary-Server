@@ -2864,7 +2864,7 @@ function txt4term($tema_id, $params = array())
   while ($arrayNotas=$sqlNotas->FetchRow()) {
     $arrayNotas["label_tipo_nota"]=(in_array($arrayNotas["ntype_id"], array(8,9,10,11,15))) ? arrayReplace(array(8,9,10,11,15), array(LABEL_NA,LABEL_NH,LABEL_NB,LABEL_NP,LABEL_NC), $arrayNotas["ntype_id"]) : $arrayNotas["ntype_code"];
 
-    if (($arrayNotas["tipo_nota"]!=='NP') && (in_array($arrayNotas["tipo_nota"], $params["includeNote"]))) {
+    if (($arrayNotas["tipo_nota"]!=='NP') && is_array($params["includeNote"]) && (in_array($arrayNotas["tipo_nota"], $params["includeNote"]))) {
       $txt.='	'.$arrayNotas["label_tipo_nota"].': '.html2txt($arrayNotas["nota"]).' '.TXTsource4note($arrayNotas["nota_id"])."\r\n";
     }
   };
