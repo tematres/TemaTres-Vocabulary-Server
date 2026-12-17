@@ -2844,6 +2844,8 @@ function txtAlfabetico($params = array())
 function txt4term($tema_id, $params = array())
 {
 
+  global $CFG;
+
   $arrayTema=ARRAYverTerminoBasico($tema_id);
 
   $txt.="\n".$arrayTema["tema"]."\r\n";
