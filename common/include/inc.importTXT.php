@@ -56,7 +56,8 @@ if ($_SESSION[$_SESSION["CFGURL"]]["ssuser_nivel"]=='1') {
         while (($contents= fgets($fd)) !== false) {
             $rw=trim($contents);
 
-            $rwTerms=explode($separador, $rw);
+            //split at the first separator only: the value is the rest of the line, also when it contains the separator
+            $rwTerms=explode($separador, $rw, 2);
 
             //Ver si es un array
             if (is_array($rwTerms)) {
